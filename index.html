@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SketchUp — Архитекторы будущего</title>
+<style>
+:root{--bg:#0b1224;--panel:#131f38;--panel2:#1a2b4b;--line:#2b4168;--text:#f4f7ff;--muted:#aebbd4;--cyan:#53d6e8;--gold:#ffd166;--pink:#ff7bac;--green:#62d6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3760 0,#0b1224 60%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:22px max(20px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;background:#091326aa}
+.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:13px}
+main{max-width:1100px;margin:28px auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#172744f2,#101b32f2);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0004}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:8px 0 14px}.gradient{background:linear-gradient(90deg,var(--cyan),#a8f1ff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted)}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.16em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}button{border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--cyan);color:#071525}button.secondary{background:#263b5d;color:var(--text);border:1px solid #49658e}button.gold{background:var(--gold);color:#251a04}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;background:#0b162a;border:1px solid #3a5278;border-radius:11px;padding:12px;color:white;font:inherit;margin:5px 0 14px}
+label{font-size:13px;color:#c9d5e9;font-weight:700}.hidden{display:none!important}
+.visual{min-height:300px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(150deg,#183c61,#0b172b)}
+.city{display:flex;align-items:end;gap:9px;height:210px;padding:15px}.tower{width:54px;background:linear-gradient(90deg,#4a9bb7,#b5e8ed);border:2px solid #d4f9ff;border-radius:5px 5px 0 0;box-shadow:0 0 28px #53d6e855;position:relative}.tower:after{content:"";position:absolute;inset:12px 9px;background:repeating-linear-gradient(0deg,transparent 0 18px,#17324b 19px 24px),repeating-linear-gradient(90deg,transparent 0 13px,#17324b 14px 19px)}.tower:nth-child(1){height:100px}.tower:nth-child(2){height:160px;width:72px}.tower:nth-child(3){height:125px}.tower:nth-child(4){height:195px;width:64px}.tower:nth-child(5){height:85px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}.tab{padding:9px 14px;border-radius:10px;background:#1b2c49;color:var(--muted);cursor:pointer}.tab.active{background:var(--cyan);color:#071525;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{margin-bottom:4px}.wide{grid-column:1/-1}.room-code{font-size:38px;letter-spacing:.18em;font-weight:950;color:var(--gold)}
+.card{background:#0c192e;border:1px solid #2a4167;border-radius:15px;padding:16px}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{display:inline-block;border-radius:999px;background:#203958;padding:4px 10px;color:#bceefa;font-size:12px;font-weight:800}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.team{padding:14px;border:1px solid #40577c;border-radius:13px;cursor:pointer;text-align:center;background:#101e35}.team.selected{border:2px solid var(--gold);background:#3b321f}.team b{display:block;font-size:22px}.question{font-size:21px;font-weight:850;margin:12px 0}.option{display:block;text-align:left;width:100%;margin:8px 0;background:#1b2d4b;color:white;border:1px solid #3c5478}.option.correct{background:#14513f;border-color:var(--green)}.option.wrong{background:#54283c;border-color:var(--pink)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #2c4162}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+footer{text-align:center;color:#7f91b0;padding:28px;font-size:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.teams{grid-template-columns:1fr}.panel{padding:18px}.room-code{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ИИ <span>×</span> SKETCHUP</div><div class="tag">ИНТЕРАКТИВНЫЙ 3D-БАТЛ · 7 КЛАСС</div></header>
+<main>
+<section id="home" class="hero">
+ <div class="panel">
+  <div class="eyebrow">Миссия начинается</div><h1>АРХИТЕКТОРЫ<br><span class="gradient">БУДУЩЕГО</span></h1>
+  <p>Город будущего ждёт своих создателей! Решайте инженерные кейсы, проверяйте знания SketchUp и соревнуйтесь командами.</p>
+  <div class="actions"><button onclick="show('teacher')">Я учитель</button><button class="secondary" onclick="show('student')">Я ученик</button></div>
+  <p class="tag">Для игры на разных компьютерах нужен интернет. Общая комната и результаты хранятся на Netlify.</p>
+ </div>
+ <div class="panel visual"><div><div class="eyebrow" style="text-align:center">Проектируем завтра</div><div class="city"><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div><div class="tower"></div></div><div class="tag" style="text-align:center">BUILD · CREATE · WIN</div></div></div>
+</section>
+
+<section id="teacher" class="panel hidden">
+ <div class="row"><div><div class="eyebrow">Панель учителя</div><h2>Создать батл</h2></div><button class="secondary" onclick="show('home')">На главную</button></div>
+ <div class="grid"><div class="field"><label>Имя учителя</label><input id="teacherName" value="Белоусова Наталья"></div><div class="field"><label>Название соревнования</label><input id="gameTitle" value="Архитекторы будущего"></div></div>
+ <button onclick="createRoom()">Создать игровую комнату</button><p id="teacherError" class="muted"></p>
+ <div id="teacherRoom" class="hidden">
+  <div class="card" style="margin-top:18px"><div class="eyebrow">Код для учеников</div><div id="teacherCode" class="room-code"></div><p>Попросите учеников открыть эту страницу и ввести код комнаты.</p><div class="row"><span class="pill" id="roomStatus">Ожидание игроков</span><button class="gold" onclick="startGame()">Начать игру</button></div></div>
+  <h3>Участники и результаты</h3><div id="teacherBoard"></div>
+  <div class="actions"><button class="secondary" onclick="refreshRoom()">Обновить</button><button class="secondary" onclick="resetGame()">Сбросить раунд</button></div>
+ </div>
+</section>
+
+<section id="student" class="panel hidden">
+ <div class="row"><div><div class="eyebrow">Вход игрока</div><h2>Присоединиться к батлу</h2></div><button class="secondary" onclick="show('home')">На главную</button></div>
+ <div id="joinForm">
+  <div class="grid"><div><label>Код комнаты</label><input id="joinCode" placeholder="Например, 4821" maxlength="6"></div><div><label>Твоё имя</label><input id="playerName" placeholder="Имя и фамилия" maxlength="30"></div></div>
+  <label>Выбери команду</label><div class="teams" id="teamChoices">
+   <div class="team selected" data-team="Молния" onclick="pickTeam(this)"><b>⚡</b>Молния</div>
+   <div class="team" data-team="Кристалл" onclick="pickTeam(this)"><b>💎</b>Кристалл</div>
+   <div class="team" data-team="Дракон" onclick="pickTeam(this)"><b>🐉</b>Дракон</div>
+  </div><div class="actions"><button onclick="joinRoom()">Войти в игру</button></div><p id="joinError"></p>
+ </div>
+ <div id="playerGame" class="hidden"><div class="row"><div><span class="pill" id="playerTeam"></span><h2 id="playerWelcome"></h2></div><div style="text-align:right"><div class="tag">ТВОИ БАЛЛЫ</div><div class="room-code" id="playerScore">0</div></div></div><div id="gameContent"></div><h3>Таблица команд</h3><div id="playerBoard"></div></div>
+</section>
+</main><footer>Учебная игра по теме «Трёхмерное моделирование в SketchUp» · Белоусова Наталья · ИИ</footer>
+<script>
+const API='/.netlify/functions/game';
+const QUESTIONS=[
+ {q:'Какой инструмент создаёт плоскую прямоугольную основу?',opts:['Ластик (Eraser)','Прямоугольник (Rectangle)','Орбита (Orbit)'],a:1,why:'Rectangle создаёт прямоугольную грань — основу будущего объекта.',pts:10},
+ {q:'Как превратить плоскую грань в объёмную стену?',opts:['Выдавливание (Push/Pull)','Перемещение (Move)','Заливка (Paint Bucket)'],a:0,why:'Push/Pull вытягивает грань и создаёт объём.',pts:10},
+ {q:'Как осмотреть 3D-модель с разных сторон?',opts:['Текст (Text)','Ластик (Eraser)','Орбита (Orbit)'],a:2,why:'Orbit вращает камеру вокруг модели.',pts:10},
+ {q:'Как изменить размер готового объекта?',opts:['Масштаб (Scale)','Линия (Line)','Рулетка (Tape Measure)'],a:0,why:'Scale позволяет масштабировать выбранную геометрию.',pts:10},
+ {q:'Как добавить цвет или материал поверхности?',opts:['Дуга (Arc)','Заливка (Paint Bucket)','Панорамирование (Pan)'],a:1,why:'Paint Bucket применяет цвет и материалы к граням.',pts:10}
+];
+let selectedTeam='Молния',roomCode=null,hostToken=null,playerId=null,room=null,answered={},poller=null;
+function show(id){['home','teacher','student'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function pickTeam(el){document.querySelectorAll('.team').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selectedTeam=el.dataset.team;}
+async function api(method,body){const r=await fetch(API,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||'Ошибка сервера');return d;}
+async function createRoom(){const e=document.getElementById('teacherError');e.textContent='Создаём комнату…';try{const d=await api('POST',{action:'create',teacher:document.getElementById('teacherName').value,title:document.getElementById('gameTitle').value});roomCode=d.room.code;hostToken=d.hostToken;document.getElementById('teacherCode').textContent=roomCode;document.getElementById('teacherRoom').classList.remove('hidden');e.textContent='';await refreshRoom();startPolling();}catch(x){e.textContent=x.message;}}
+async function joinRoom(){const e=document.getElementById('joinError');e.textContent='Подключаемся…';try{playerId=localStorage.getItem('sketchPlayerId')||crypto.randomUUID();localStorage.setItem('sketchPlayerId',playerId);const d=await api('POST',{action:'join',code:document.getElementById('joinCode').value.trim(),name:document.getElementById('playerName').value.trim(),team:selectedTeam,playerId});roomCode=d.room.code;room=d.room;document.getElementById('joinForm').classList.add('hidden');document.getElementById('playerGame').classList.remove('hidden');document.getElementById('playerTeam').textContent=selectedTeam;document.getElementById('playerWelcome').textContent='Привет, '+document.getElementById('playerName').value+'!';renderPlayer();startPolling();e.textContent='';}catch(x){e.textContent=x.message;}}
+async function refreshRoom(){if(!roomCode)return;try{const d=await api('POST',{action:'get',code:roomCode});room=d.room;renderTeacher();renderPlayer();}catch(e){document.getElementById('teacherError').textContent=e.message;}}
+async function startGame(){try{await api('POST',{action:'start',code:roomCode,hostToken});await refreshRoom();}catch(e){alert(e.message);}}
+async function resetGame(){if(!confirm('Сбросить ответы и баллы всех игроков?'))return;try{await api('POST',{action:'reset',code:roomCode,hostToken});answered={};await refreshRoom();}catch(e){alert(e.message);}}
+function startPolling(){if(poller)clearInterval(poller);poller=setInterval(refreshRoom,2500);}
+function renderTeacher(){if(!room)return;document.getElementById('roomStatus').textContent=room.started?'Игра идёт':'Ожидание игроков';const ps=Object.values(room.players||{});document.getElementById('teacherBoard').innerHTML=ps.length?`<table><thead><tr><th>Ученик</th><th>Команда</th><th>Баллы</th></tr></thead><tbody>${ps.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td><b>${p.score||0}</b></td></tr>`).join('')}</tbody></table>`:'<p class="muted">Пока никто не присоединился.</p>';}
+function renderPlayer(){if(!room||!playerId)return;const p=room.players?.[playerId];if(!p)return;document.getElementById('playerScore').textContent=p.score||0;const board=teamBoard();document.getElementById('playerBoard').innerHTML=board;const box=document.getElementById('gameContent');if(!room.started){box.innerHTML='<div class="card"><h3>Ожидаем старта учителя</h3><p>Пока можно подготовиться: вспомни инструменты Rectangle, Push/Pull, Orbit, Scale и Paint Bucket.</p></div>';return;}const idx=Object.keys(answered).length;let qIndex=QUESTIONS.findIndex((q,i)=>!p.answers?.[i]);if(qIndex<0){box.innerHTML='<div class="card"><h2>🏆 Все задания выполнены!</h2><p>Ожидай итогов батла. Проверь таблицу команд.</p></div>';return;}const q=QUESTIONS[qIndex];box.innerHTML=`<div class="card"><span class="pill">МИССИЯ ${qIndex+1} ИЗ ${QUESTIONS.length} · ${q.pts} БАЛЛОВ</span><div class="question">${q.q}</div>${q.opts.map((o,i)=>`<button class="option" onclick="submitAnswer(${qIndex},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}<div id="feedback" class="muted"></div></div><div class="card" style="margin-top:12px"><b>Практический мини-кейс</b><p>${['Создай прямоугольное основание здания и задай ему размеры.','Выдави стены вверх инструментом Push/Pull.','Поверни камеру так, чтобы были видны фасад и боковая стена.','Измени масштаб одного элемента, сохранив пропорции модели.','Добавь материал фасаду и другой материал крыше.'][qIndex]}</p><p class="tag">Выполни действие в SketchUp на компьютере. Учитель может оценить практическую часть отдельно.</p></div>`;}
+async function submitAnswer(qi,oi){const buttons=document.querySelectorAll('#gameContent .option');buttons.forEach(b=>b.disabled=true);const q=QUESTIONS[qi];const good=oi===q.a;document.getElementById('feedback').innerHTML=(good?'✅ Верно! +'+q.pts+' баллов. ':'❌ Пока неверно. ')+q.why;try{await api('POST',{action:'answer',code:roomCode,playerId,question:qi,correct:good,points:good?q.pts:0});setTimeout(refreshRoom,650);}catch(e){document.getElementById('feedback').textContent=e.message;}}
+function teamBoard(){const teams={};Object.values(room.players||{}).forEach(p=>teams[p.team]=(teams[p.team]||0)+(p.score||0));return '<table><thead><tr><th>Команда</th><th>Баллы</th></tr></thead><tbody>'+Object.entries(teams).sort((a,b)=>b[1]-a[1]).map(([t,s])=>`<tr><td>${esc(t)}</td><td><b>${s}</b></td></tr>`).join('')+'</tbody></table>';}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
